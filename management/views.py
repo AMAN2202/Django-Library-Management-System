@@ -142,6 +142,8 @@ def StudentUpdate(request, pk):
 
 @login_required
 def StudentDelete(request, pk):
+    if not request.user.is_superuser:
+        return redirect('index')
     obj = get_object_or_404(Student, pk=pk)
     obj.delete()
     return redirect('index')
